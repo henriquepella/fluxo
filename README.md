@@ -20,6 +20,8 @@ and export transactions as CSV.
 > portfolio includes the cash-flow dashboard, accounts, transactions, category
 > budgets and CSV export. See the [case study and screenshots](https://portifolio-henrique-aguiar-de-souza-pellas-projects.vercel.app/pt/projects/fluxo).
 
+[![Fluxo dashboard showing monthly income, expenses, balance and a six-month chart](https://portifolio-henrique-aguiar-de-souza-pellas-projects.vercel.app/projects/fluxo/cover.jpg)](https://portifolio-henrique-aguiar-de-souza-pellas-projects.vercel.app/pt/projects/fluxo)
+
 ## ✨ Highlights
 
 - **Clean Architecture + DDD** — framework-free domain layer, use cases as
@@ -35,12 +37,12 @@ and export transactions as CSV.
 
 ## 🧱 Tech Stack
 
-| Layer        | Technologies                                                                            |
-| ------------ | --------------------------------------------------------------------------------------- |
-| **Frontend** | Next.js 16 · React 19 · TypeScript · TailwindCSS · shadcn/ui · TanStack Query · Zustand |
-| **Backend**  | NestJS 11 · Prisma · PostgreSQL · Redis · Passport (JWT + OAuth) · Swagger              |
-| **Infra**    | Docker · Docker Compose · GitHub Actions · Turborepo · pnpm workspaces                  |
-| **Quality**  | ESLint (type-checked) · Prettier · Husky · lint-staged · commitlint · Jest · Supertest  |
+| Layer        | Technologies                                                                           |
+| ------------ | -------------------------------------------------------------------------------------- |
+| **Frontend** | Next.js 16 · React 19 · TypeScript · Tailwind CSS                                      |
+| **Backend**  | NestJS 11 · Prisma · SQLite (local) · JWT · Swagger                                    |
+| **Infra**    | GitHub Actions · Turborepo · pnpm workspaces                                           |
+| **Quality**  | ESLint (type-checked) · Prettier · Husky · lint-staged · commitlint · Jest · Supertest |
 
 ## 🏛 Architecture
 
@@ -58,7 +60,6 @@ fluxo/
 │   │   │   └── shared/          # Cross-cutting primitives
 │   │   └── prisma/              # Schema, migrations, seeds
 │   └── web/                  # Next.js App Router
-├── docker-compose.yml        # PostgreSQL + Redis (+ full stack via profile)
 └── .github/workflows/        # CI pipeline
 ```
 
@@ -69,35 +70,28 @@ global exception filter, so business rules stay framework-agnostic.
 
 ## 🚀 Getting Started
 
-**Prerequisites:** Node.js ≥ 22, pnpm ≥ 11, Docker (for PostgreSQL/Redis).
+**Prerequisites:** Node.js 24 (also used in CI) and pnpm 11.10.0.
+
+The checked-in Prisma schema uses SQLite. From the repository root:
 
 ```bash
-# 1. Install dependencies
-pnpm install
-
-# 2. Environment
+pnpm install --frozen-lockfile
 cp apps/api/.env.example apps/api/.env
-
-# 3. Infrastructure (PostgreSQL + Redis)
-docker compose up -d postgres redis
-
-# 4. Run everything in dev mode
+pnpm --filter @fluxo/api prisma:migrate
 pnpm dev
 ```
 
-| App            | URL                                        |
-| -------------- | ------------------------------------------ |
-| Web            | http://localhost:3000                      |
-| API            | http://localhost:3001/api                  |
-| Swagger        | http://localhost:3001/docs                 |
-| Health (live)  | http://localhost:3001/api/health/liveness  |
-| Health (ready) | http://localhost:3001/api/health/readiness |
+On PowerShell, use `Copy-Item apps/api/.env.example apps/api/.env` for the copy step.
+Open [Fluxo](http://localhost:3000) or the [Swagger API docs](http://localhost:3001/docs).
+The local API base URL is `http://localhost:3001/api/v1`.
 
-### Full stack with Docker
+### Try a sample expense
 
-```bash
-docker compose --profile app up --build
-```
+1. Register a local demo user and sign in.
+2. Create an account named **Demo wallet**. Choose an expense category or create **Groceries**.
+3. Create an expense named **Demo groceries** for **R$ 42,50** in the current month, using that account and category.
+4. Check that the expense appears in **Lançamentos** and is reflected in that month's dashboard totals.
+5. In **Lançamentos**, export the current month as CSV and look for **Demo groceries**.
 
 ### Useful scripts
 
@@ -115,13 +109,14 @@ pnpm format       # Prettier write
 
 See [`apps/api/.env.example`](apps/api/.env.example):
 
-| Variable       | Description                  | Default                  |
-| -------------- | ---------------------------- | ------------------------ |
-| `NODE_ENV`     | Runtime environment          | `development`            |
-| `PORT`         | API port                     | `3001`                   |
-| `DATABASE_URL` | PostgreSQL connection string | matches docker-compose   |
-| `REDIS_URL`    | Redis connection string      | `redis://localhost:6379` |
-| `CORS_ORIGIN`  | Allowed frontend origin      | `http://localhost:3000`  |
+| Variable       | Description                                | Default                   |
+| -------------- | ------------------------------------------ | ------------------------- |
+| `NODE_ENV`     | Runtime environment                        | `development`             |
+| `PORT`         | API port                                   | `3001`                    |
+| `DATABASE_URL` | Prisma SQLite connection URL               | `file:./dev.db`           |
+| `REDIS_URL`    | Redis connection string                    | `redis://localhost:6379`  |
+| `CORS_ORIGIN`  | Allowed frontend origin                    | `http://localhost:3000`   |
+| `JWT_SECRET`   | JWT signing secret (at least 8 characters) | provided in local example |
 
 Environment is validated at boot with `class-validator` — the API refuses to
 start with an invalid configuration.
