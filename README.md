@@ -121,7 +121,6 @@ See [`apps/api/.env.example`](apps/api/.env.example):
 Environment is validated at boot with `class-validator` — the API refuses to
 start with an invalid configuration.
 
-
 ## 🤝 Contributing
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org)
