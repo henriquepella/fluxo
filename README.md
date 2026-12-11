@@ -9,15 +9,16 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](#)
 [![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white)](https://www.conventionalcommits.org)
 
-Track accounts, transactions, budgets and goals with a beautiful dashboard,
-real-time updates and smart insights.
+Track accounts, transactions and category budgets, review cash flow by month,
+and export transactions as CSV.
 
 </div>
 
 ---
 
-> 🚧 **Status: under active development.** Built module by module — see the
-> [roadmap](#-roadmap). Screenshots and GIFs will be added as the UI lands.
+> **Status: completed personal project (2026).** The version showcased in the
+> portfolio includes the cash-flow dashboard, accounts, transactions, category
+> budgets and CSV export. See the [case study and screenshots](https://portifolio-henrique-aguiar-de-souza-pellas-projects.vercel.app/pt/projects/fluxo).
 
 ## ✨ Highlights
 
@@ -125,22 +126,6 @@ See [`apps/api/.env.example`](apps/api/.env.example):
 Environment is validated at boot with `class-validator` — the API refuses to
 start with an invalid configuration.
 
-## 🗺 Roadmap
-
-- [x] **Module 1 — Foundation**: monorepo, tooling, Clean Architecture
-      scaffold, structured logging, health probes, Docker, CI
-- [ ] **Module 2 — Database & domain**: Prisma schema (multi-tenant by
-      design), migrations, seeds, core value objects (Money)
-- [ ] **Module 3 — Authentication**: JWT + refresh rotation, Google/GitHub
-      OAuth, e-mail confirmation, password recovery, session control
-- [ ] **Module 4 — Core features**: accounts, categories, transactions
-      (installments, recurrence), filters, pagination
-- [ ] **Module 5 — Dashboard**: charts, cash flow, animated cards, real-time
-      updates (WebSocket)
-- [ ] **Module 6 — Budgets, goals & notifications**
-- [ ] **Module 7 — Import/export** (CSV, Excel, PDF), global search
-- [ ] **Module 8 — Extras**: audit log, PWA, command palette, smart insights,
-      RBAC, invites, public API
 
 ## 🤝 Contributing
 
