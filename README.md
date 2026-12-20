@@ -1,8 +1,12 @@
 <div align="center">
 
-# 💸 Fluxo
+# Fluxo
 
-**Personal finance app — a study project where I practice production-grade habits (tests, CI, clean architecture).**
+**Personal finance app for tracking income, expenses and monthly budgets.**
+
+I defined the scope, reviewed the code for each module and checked the main workflows in the browser and with automated tests.
+
+[Project overview](https://www.henriquepella.com.br/en/projects/fluxo) · [Projeto em português](https://www.henriquepella.com.br/pt/projects/fluxo)
 
 [![CI](https://github.com/henriquepella/fluxo/actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
