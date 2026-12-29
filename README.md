@@ -22,9 +22,9 @@ and export transactions as CSV.
 
 > **Status: completed personal project (2026).** The version showcased in the
 > portfolio includes the cash-flow dashboard, accounts, transactions, category
-> budgets and CSV export. See the [case study and screenshots](https://portifolio-henrique-aguiar-de-souza-pellas-projects.vercel.app/pt/projects/fluxo).
+> budgets and CSV export. See the [case study and screenshots](https://www.henriquepella.com.br/pt/projects/fluxo).
 
-[![Fluxo dashboard showing monthly income, expenses, balance and a six-month chart](https://portifolio-henrique-aguiar-de-souza-pellas-projects.vercel.app/projects/fluxo/cover.jpg)](https://portifolio-henrique-aguiar-de-souza-pellas-projects.vercel.app/pt/projects/fluxo)
+[![Fluxo dashboard showing monthly income, expenses, balance and a six-month chart](https://www.henriquepella.com.br/projects/fluxo/cover.jpg)](https://www.henriquepella.com.br/pt/projects/fluxo)
 
 ## ✨ Highlights
 
